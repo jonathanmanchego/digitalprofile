@@ -88,11 +88,11 @@
     </a>
     <nav class="nav__enlaces" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
-      <a href="#proceso">Cómo trabajamos</a>
-      <a href="#simulador">Simulador</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#experiencia">Experiencia</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#simulador">Simulador</a>
     </nav>
     <a class="boton boton--nav js-iman" href="#contacto">Escríbenos</a>
     <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-movil">
@@ -103,11 +103,11 @@
   <div class="menu-movil" id="menu-movil" hidden>
     <nav aria-label="Menú principal">
       <a href="#servicios">Servicios</a>
-      <a href="#proceso">Cómo trabajamos</a>
-      <a href="#simulador">Simulador</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#experiencia">Experiencia</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#simulador">Simulador</a>
       <a href="#contacto">Escríbenos</a>
     </nav>
   </div>
@@ -229,189 +229,6 @@
             </div></div>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <!-- CICLO DEVOPS -->
-    <section class="ciclo" id="proceso" data-tono="oscuro">
-      <div class="contenedor">
-        <header class="cabecera">
-          <h2 class="titulo-seccion js-revela">Así trabajamos</h2>
-          <p class="cabecera__bajada">Un ciclo que no se detiene: planificamos, construimos, publicamos y medimos. Cada vuelta deja tu producto un poco mejor.</p>
-        </header>
-
-        <div class="ciclo__cuerpo">
-          <div class="ciclo__fijo">
-            <div class="ciclo__mapa">
-              <svg class="ciclo__svg" viewBox="0 0 600 300" role="img" aria-label="Ciclo DevOps en forma de infinito con ocho fases">
-                <path id="ruta-ciclo" class="ciclo__ruta" d="M300 150C230 40 60 40 60 150C60 260 230 260 300 150C370 40 540 40 540 150C540 260 370 260 300 150Z"/>
-                <path class="ciclo__flujo" d="M300 150C230 40 60 40 60 150C60 260 230 260 300 150C370 40 540 40 540 150C540 260 370 260 300 150Z"/>
-                <text class="ciclo__lado" x="165" y="157">DEV</text>
-                <text class="ciclo__lado" x="435" y="157">OPS</text>
-                <g class="ciclo__nodos"></g>
-                <g class="ciclo__marcador"><circle r="15"/><circle r="6"/></g>
-              </svg>
-            </div>
-            <div class="monitor" aria-label="Monitor de ejemplo con datos simulados">
-              <div class="monitor__dato"><span>Disponibilidad</span><b id="mon-disp">99.98 %</b></div>
-              <div class="monitor__dato"><span>Respuesta media</span><b id="mon-lat">142 ms</b></div>
-              <div class="monitor__dato"><span>Visitas por minuto</span><b id="mon-rpm">1,204</b></div>
-              <canvas class="monitor__grafico" id="mon-grafico" width="320" height="56" aria-hidden="true"></canvas>
-              <p class="monitor__nota">Datos simulados en tu navegador</p>
-            </div>
-          </div>
-
-          <ol class="ciclo__pasos">
-            <li class="paso" data-fase="0"><span class="paso__num">01</span><h3>Planificar</h3><p>Convertimos tu idea en tareas pequeñas y las ordenamos contigo según lo que más valor aporta a tu negocio.</p></li>
-            <li class="paso" data-fase="1"><span class="paso__num">02</span><h3>Programar</h3><p>Cada tarea se desarrolla en su propia rama y otra persona del equipo revisa el código antes de unirlo.</p></li>
-            <li class="paso" data-fase="2"><span class="paso__num">03</span><h3>Construir</h3><p>Con cada cambio, un servidor arma el proyecto desde cero. Si no compila, no avanza.</p></li>
-            <li class="paso" data-fase="3"><span class="paso__num">04</span><h3>Probar</h3><p>Pruebas automáticas recorren los pagos, el carrito, el inicio de sesión y todo lo que no puede fallar.</p></li>
-            <li class="paso" data-fase="4"><span class="paso__num">05</span><h3>Publicar</h3><p>La versión aprobada se empaqueta con su número y queda lista para salir, idéntica en cada servidor.</p></li>
-            <li class="paso" data-fase="5"><span class="paso__num">06</span><h3>Desplegar</h3><p>Sale primero a una parte pequeña de las visitas. Si las métricas están bien, llega a todos.</p></li>
-            <li class="paso" data-fase="6"><span class="paso__num">07</span><h3>Operar</h3><p>La plataforma suma servidores cuando llegan más visitas y los retira cuando bajan.</p></li>
-            <li class="paso" data-fase="7"><span class="paso__num">08</span><h3>Monitorear</h3><p>Medimos tiempos de respuesta y errores. Lo que aprendemos vuelve al plan y el ciclo empieza otra vez.</p></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- SIMULADOR -->
-    <section class="sim" id="simulador" data-tono="oscuro">
-      <div class="contenedor">
-        <header class="cabecera">
-          <h2 class="titulo-seccion js-revela">Publica un cambio tú mismo</h2>
-          <p class="cabecera__bajada">Edita la tienda de prueba y sigue el camino que recorre tu cambio antes de llegar a los clientes. Todo ocurre en tu navegador: no se toca ningún servidor real.</p>
-        </header>
-
-        <div class="sim__fila">
-          <!-- Editor -->
-          <div class="panel sim__editor">
-            <div class="panel__barra">
-              <span class="panel__titulo">Tu cambio</span>
-              <span class="panel__meta">rama main</span>
-            </div>
-            <form class="editor" id="sim-form" novalidate>
-              <fieldset class="editor__campos" id="sim-campos">
-                <label class="campo">
-                  <span class="campo__etiqueta">Título del banner</span>
-                  <input class="campo__entrada" id="sim-titulo" type="text" maxlength="34" value="Ofertas de temporada" autocomplete="off" spellcheck="false">
-                </label>
-                <div class="campo" role="radiogroup" aria-labelledby="sim-color-et">
-                  <span class="campo__etiqueta" id="sim-color-et">Color del botón</span>
-                  <div class="muestras">
-                    <label class="muestra"><input type="radio" name="color" value="azul" checked><span style="--m:#0741AD">Azul</span></label>
-                    <label class="muestra"><input type="radio" name="color" value="verde"><span style="--m:#13804F">Verde</span></label>
-                    <label class="muestra"><input type="radio" name="color" value="naranja"><span style="--m:#C8530F">Naranja</span></label>
-                  </div>
-                </div>
-                <label class="interruptor">
-                  <input type="checkbox" id="sim-envio" role="switch">
-                  <span class="interruptor__pista" aria-hidden="true"></span>
-                  <span>Mostrar aviso de envío gratis</span>
-                </label>
-                <label class="interruptor interruptor--peligro">
-                  <input type="checkbox" id="sim-error" role="switch">
-                  <span class="interruptor__pista" aria-hidden="true"></span>
-                  <span>Colar un error en el cálculo del carrito</span>
-                </label>
-              </fieldset>
-
-              <div class="diff">
-                <pre class="diff__codigo" id="sim-diff" aria-label="Cambios en el código"></pre>
-              </div>
-
-              <label class="campo">
-                <span class="campo__etiqueta">Mensaje del commit</span>
-                <input class="campo__entrada campo__entrada--mono" id="sim-mensaje" type="text" maxlength="72" autocomplete="off" spellcheck="false">
-              </label>
-
-              <div class="editor__acciones">
-                <button class="boton boton--primario" id="sim-publicar" type="submit" disabled>Publicar cambio</button>
-                <button class="boton boton--fantasma" id="sim-velocidad" type="button" aria-pressed="false">Velocidad normal</button>
-              </div>
-              <p class="editor__nota" id="sim-nota" aria-live="polite">Cambia algo en la tienda para poder publicarlo.</p>
-            </form>
-          </div>
-
-          <!-- Vista previa -->
-          <div class="panel sim__vista">
-            <div class="panel__barra">
-              <div class="pestanas" role="tablist" aria-label="Entorno">
-                <button class="pestana" role="tab" id="tab-prod" aria-selected="true" type="button">Producción</button>
-                <button class="pestana" role="tab" id="tab-staging" aria-selected="false" type="button" disabled>Staging</button>
-              </div>
-              <span class="panel__meta" id="sim-version">v1.4.0</span>
-            </div>
-            <div class="navegador">
-              <div class="navegador__url"><span class="navegador__candado" aria-hidden="true"></span><span id="sim-url">tienda-demo.teammanchas.com.pe</span></div>
-              <div class="navegador__pantalla" id="sim-pantalla" style="--p:0">
-                <div class="tienda" id="tienda-base"></div>
-                <div class="tienda tienda--nueva" id="tienda-nueva" aria-hidden="true"></div>
-                <div class="navegador__divisor" aria-hidden="true"><span id="sim-divisor">v1.5.0</span></div>
-              </div>
-            </div>
-            <div class="trafico">
-              <div class="trafico__barra" aria-hidden="true"><span id="sim-trafico-barra"></span></div>
-              <p class="trafico__texto" id="sim-trafico">Todas las visitas ven la versión 1.4.0</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pipeline -->
-        <div class="pipeline" style="--avance:0">
-          <div class="pipeline__via" aria-hidden="true">
-            <span class="pipeline__relleno"></span>
-            <span class="pipeline__paquete" id="sim-paquete"></span>
-          </div>
-          <ol class="pipeline__etapas" id="sim-etapas">
-            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/></svg></span><span class="etapa__nombre">Commit</span><span class="etapa__estado">En espera</span></li>
-            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="etapa__nombre">Construcción</span><span class="etapa__estado">En espera</span></li>
-            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span class="etapa__nombre">Pruebas</span><span class="etapa__estado">En espera</span></li>
-            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="etapa__nombre">Seguridad</span><span class="etapa__estado">En espera</span></li>
-            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="etapa__nombre">Staging</span><span class="etapa__estado">En espera</span></li>
-            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 11l2 2 4-4"/></svg></span><span class="etapa__nombre">Aprobación</span><span class="etapa__estado">En espera</span></li>
-            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span class="etapa__nombre">Producción</span><span class="etapa__estado">En espera</span></li>
-          </ol>
-        </div>
-
-        <div class="aprobacion" id="sim-aprobacion" hidden>
-          <p><b id="sim-aprobacion-titulo">¿Pasamos la versión 1.5.0 a producción?</b> Ya funciona en staging: puedes revisarla en la pestaña Staging antes de decidir.</p>
-          <div class="aprobacion__acciones">
-            <button class="boton boton--primario" id="sim-aprobar" type="button">Aprobar y desplegar</button>
-            <button class="boton boton--fantasma" id="sim-rechazar" type="button">Cancelar</button>
-          </div>
-        </div>
-
-        <div class="sim__fila sim__fila--abajo">
-          <div class="panel terminal">
-            <div class="panel__barra">
-              <span class="panel__titulo">Registro del pipeline</span>
-              <span class="panel__meta" id="sim-reloj">0.0 s</span>
-            </div>
-            <div class="terminal__cuerpo" id="sim-log" role="log" aria-label="Registro del pipeline">
-              <p class="log log--tenue">El registro aparece aquí cuando publiques un cambio.</p>
-            </div>
-          </div>
-
-          <div class="panel servidores">
-            <div class="panel__barra">
-              <span class="panel__titulo">Servidores en producción</span>
-              <span class="panel__meta" id="sim-salud">8 de 8 sanos</span>
-            </div>
-            <div class="servidores__grid" id="sim-servidores"></div>
-            <button class="boton boton--peligro" id="sim-falla" type="button" hidden>Provocar una falla en la versión nueva</button>
-            <h3 class="servidores__titulo">Historial de versiones</h3>
-            <ol class="historial" id="sim-historial"></ol>
-          </div>
-        </div>
-
-        <dl class="metricas">
-          <div class="metrica"><dt>Despliegues</dt><dd id="m-despliegues">0</dd></div>
-          <div class="metrica"><dt>Del commit a producción</dt><dd id="m-tiempo">—</dd></div>
-          <div class="metrica"><dt>Tasa de cambios fallidos</dt><dd id="m-fallos">—</dd></div>
-          <div class="metrica"><dt>Tiempo para recuperarse</dt><dd id="m-recuperacion">—</dd></div>
-        </dl>
-        <p class="metricas__nota">Las cuatro métricas DORA, calculadas con lo que hagas en esta visita.</p>
       </div>
     </section>
 
@@ -733,6 +550,189 @@
             <p>Conocemos la región y trabajamos cerca de ti, en persona o a distancia.</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- CICLO DEVOPS -->
+    <section class="ciclo" id="proceso" data-tono="oscuro">
+      <div class="contenedor">
+        <header class="cabecera">
+          <h2 class="titulo-seccion js-revela">Así trabajamos</h2>
+          <p class="cabecera__bajada">Un ciclo que no se detiene: planificamos, construimos, publicamos y medimos. Cada vuelta deja tu producto un poco mejor.</p>
+        </header>
+
+        <div class="ciclo__cuerpo">
+          <div class="ciclo__fijo">
+            <div class="ciclo__mapa">
+              <svg class="ciclo__svg" viewBox="0 0 600 300" role="img" aria-label="Ciclo DevOps en forma de infinito con ocho fases">
+                <path id="ruta-ciclo" class="ciclo__ruta" d="M300 150C230 40 60 40 60 150C60 260 230 260 300 150C370 40 540 40 540 150C540 260 370 260 300 150Z"/>
+                <path class="ciclo__flujo" d="M300 150C230 40 60 40 60 150C60 260 230 260 300 150C370 40 540 40 540 150C540 260 370 260 300 150Z"/>
+                <text class="ciclo__lado" x="165" y="157">DEV</text>
+                <text class="ciclo__lado" x="435" y="157">OPS</text>
+                <g class="ciclo__nodos"></g>
+                <g class="ciclo__marcador"><circle r="15"/><circle r="6"/></g>
+              </svg>
+            </div>
+            <div class="monitor" aria-label="Monitor de ejemplo con datos simulados">
+              <div class="monitor__dato"><span>Disponibilidad</span><b id="mon-disp">99.98 %</b></div>
+              <div class="monitor__dato"><span>Respuesta media</span><b id="mon-lat">142 ms</b></div>
+              <div class="monitor__dato"><span>Visitas por minuto</span><b id="mon-rpm">1,204</b></div>
+              <canvas class="monitor__grafico" id="mon-grafico" width="320" height="56" aria-hidden="true"></canvas>
+              <p class="monitor__nota">Datos simulados en tu navegador</p>
+            </div>
+          </div>
+
+          <ol class="ciclo__pasos">
+            <li class="paso" data-fase="0"><span class="paso__num">01</span><h3>Planificar</h3><p>Convertimos tu idea en tareas pequeñas y las ordenamos contigo según lo que más valor aporta a tu negocio.</p></li>
+            <li class="paso" data-fase="1"><span class="paso__num">02</span><h3>Programar</h3><p>Cada tarea se desarrolla en su propia rama y otra persona del equipo revisa el código antes de unirlo.</p></li>
+            <li class="paso" data-fase="2"><span class="paso__num">03</span><h3>Construir</h3><p>Con cada cambio, un servidor arma el proyecto desde cero. Si no compila, no avanza.</p></li>
+            <li class="paso" data-fase="3"><span class="paso__num">04</span><h3>Probar</h3><p>Pruebas automáticas recorren los pagos, el carrito, el inicio de sesión y todo lo que no puede fallar.</p></li>
+            <li class="paso" data-fase="4"><span class="paso__num">05</span><h3>Publicar</h3><p>La versión aprobada se empaqueta con su número y queda lista para salir, idéntica en cada servidor.</p></li>
+            <li class="paso" data-fase="5"><span class="paso__num">06</span><h3>Desplegar</h3><p>Sale primero a una parte pequeña de las visitas. Si las métricas están bien, llega a todos.</p></li>
+            <li class="paso" data-fase="6"><span class="paso__num">07</span><h3>Operar</h3><p>La plataforma suma servidores cuando llegan más visitas y los retira cuando bajan.</p></li>
+            <li class="paso" data-fase="7"><span class="paso__num">08</span><h3>Monitorear</h3><p>Medimos tiempos de respuesta y errores. Lo que aprendemos vuelve al plan y el ciclo empieza otra vez.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section class="sim" id="simulador" data-tono="oscuro">
+      <div class="contenedor">
+        <header class="cabecera">
+          <h2 class="titulo-seccion js-revela">Publica un cambio tú mismo</h2>
+          <p class="cabecera__bajada">Edita la tienda de prueba y sigue el camino que recorre tu cambio antes de llegar a los clientes. Todo ocurre en tu navegador: no se toca ningún servidor real.</p>
+        </header>
+
+        <div class="sim__fila">
+          <!-- Editor -->
+          <div class="panel sim__editor">
+            <div class="panel__barra">
+              <span class="panel__titulo">Tu cambio</span>
+              <span class="panel__meta">rama main</span>
+            </div>
+            <form class="editor" id="sim-form" novalidate>
+              <fieldset class="editor__campos" id="sim-campos">
+                <label class="campo">
+                  <span class="campo__etiqueta">Título del banner</span>
+                  <input class="campo__entrada" id="sim-titulo" type="text" maxlength="34" value="Ofertas de temporada" autocomplete="off" spellcheck="false">
+                </label>
+                <div class="campo" role="radiogroup" aria-labelledby="sim-color-et">
+                  <span class="campo__etiqueta" id="sim-color-et">Color del botón</span>
+                  <div class="muestras">
+                    <label class="muestra"><input type="radio" name="color" value="azul" checked><span style="--m:#0741AD">Azul</span></label>
+                    <label class="muestra"><input type="radio" name="color" value="verde"><span style="--m:#13804F">Verde</span></label>
+                    <label class="muestra"><input type="radio" name="color" value="naranja"><span style="--m:#C8530F">Naranja</span></label>
+                  </div>
+                </div>
+                <label class="interruptor">
+                  <input type="checkbox" id="sim-envio" role="switch">
+                  <span class="interruptor__pista" aria-hidden="true"></span>
+                  <span>Mostrar aviso de envío gratis</span>
+                </label>
+                <label class="interruptor interruptor--peligro">
+                  <input type="checkbox" id="sim-error" role="switch">
+                  <span class="interruptor__pista" aria-hidden="true"></span>
+                  <span>Colar un error en el cálculo del carrito</span>
+                </label>
+              </fieldset>
+
+              <div class="diff">
+                <pre class="diff__codigo" id="sim-diff" aria-label="Cambios en el código"></pre>
+              </div>
+
+              <label class="campo">
+                <span class="campo__etiqueta">Mensaje del commit</span>
+                <input class="campo__entrada campo__entrada--mono" id="sim-mensaje" type="text" maxlength="72" autocomplete="off" spellcheck="false">
+              </label>
+
+              <div class="editor__acciones">
+                <button class="boton boton--primario" id="sim-publicar" type="submit" disabled>Publicar cambio</button>
+                <button class="boton boton--fantasma" id="sim-velocidad" type="button" aria-pressed="false">Velocidad normal</button>
+              </div>
+              <p class="editor__nota" id="sim-nota" aria-live="polite">Cambia algo en la tienda para poder publicarlo.</p>
+            </form>
+          </div>
+
+          <!-- Vista previa -->
+          <div class="panel sim__vista">
+            <div class="panel__barra">
+              <div class="pestanas" role="tablist" aria-label="Entorno">
+                <button class="pestana" role="tab" id="tab-prod" aria-selected="true" type="button">Producción</button>
+                <button class="pestana" role="tab" id="tab-staging" aria-selected="false" type="button" disabled>Staging</button>
+              </div>
+              <span class="panel__meta" id="sim-version">v1.4.0</span>
+            </div>
+            <div class="navegador">
+              <div class="navegador__url"><span class="navegador__candado" aria-hidden="true"></span><span id="sim-url">tienda-demo.teammanchas.com.pe</span></div>
+              <div class="navegador__pantalla" id="sim-pantalla" style="--p:0">
+                <div class="tienda" id="tienda-base"></div>
+                <div class="tienda tienda--nueva" id="tienda-nueva" aria-hidden="true"></div>
+                <div class="navegador__divisor" aria-hidden="true"><span id="sim-divisor">v1.5.0</span></div>
+              </div>
+            </div>
+            <div class="trafico">
+              <div class="trafico__barra" aria-hidden="true"><span id="sim-trafico-barra"></span></div>
+              <p class="trafico__texto" id="sim-trafico">Todas las visitas ven la versión 1.4.0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline -->
+        <div class="pipeline" style="--avance:0">
+          <div class="pipeline__via" aria-hidden="true">
+            <span class="pipeline__relleno"></span>
+            <span class="pipeline__paquete" id="sim-paquete"></span>
+          </div>
+          <ol class="pipeline__etapas" id="sim-etapas">
+            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M3 12h5.5M15.5 12H21"/></svg></span><span class="etapa__nombre">Commit</span><span class="etapa__estado">En espera</span></li>
+            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="etapa__nombre">Construcción</span><span class="etapa__estado">En espera</span></li>
+            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><span class="etapa__nombre">Pruebas</span><span class="etapa__estado">En espera</span></li>
+            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="etapa__nombre">Seguridad</span><span class="etapa__estado">En espera</span></li>
+            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="etapa__nombre">Staging</span><span class="etapa__estado">En espera</span></li>
+            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 11l2 2 4-4"/></svg></span><span class="etapa__nombre">Aprobación</span><span class="etapa__estado">En espera</span></li>
+            <li class="etapa" data-estado="espera"><span class="etapa__nodo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span class="etapa__nombre">Producción</span><span class="etapa__estado">En espera</span></li>
+          </ol>
+        </div>
+
+        <div class="aprobacion" id="sim-aprobacion" hidden>
+          <p><b id="sim-aprobacion-titulo">¿Pasamos la versión 1.5.0 a producción?</b> Ya funciona en staging: puedes revisarla en la pestaña Staging antes de decidir.</p>
+          <div class="aprobacion__acciones">
+            <button class="boton boton--primario" id="sim-aprobar" type="button">Aprobar y desplegar</button>
+            <button class="boton boton--fantasma" id="sim-rechazar" type="button">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="sim__fila sim__fila--abajo">
+          <div class="panel terminal">
+            <div class="panel__barra">
+              <span class="panel__titulo">Registro del pipeline</span>
+              <span class="panel__meta" id="sim-reloj">0.0 s</span>
+            </div>
+            <div class="terminal__cuerpo" id="sim-log" role="log" aria-label="Registro del pipeline">
+              <p class="log log--tenue">El registro aparece aquí cuando publiques un cambio.</p>
+            </div>
+          </div>
+
+          <div class="panel servidores">
+            <div class="panel__barra">
+              <span class="panel__titulo">Servidores en producción</span>
+              <span class="panel__meta" id="sim-salud">8 de 8 sanos</span>
+            </div>
+            <div class="servidores__grid" id="sim-servidores"></div>
+            <button class="boton boton--peligro" id="sim-falla" type="button" hidden>Provocar una falla en la versión nueva</button>
+            <h3 class="servidores__titulo">Historial de versiones</h3>
+            <ol class="historial" id="sim-historial"></ol>
+          </div>
+        </div>
+
+        <dl class="metricas">
+          <div class="metrica"><dt>Despliegues</dt><dd id="m-despliegues">0</dd></div>
+          <div class="metrica"><dt>Del commit a producción</dt><dd id="m-tiempo">—</dd></div>
+          <div class="metrica"><dt>Tasa de cambios fallidos</dt><dd id="m-fallos">—</dd></div>
+          <div class="metrica"><dt>Tiempo para recuperarse</dt><dd id="m-recuperacion">—</dd></div>
+        </dl>
+        <p class="metricas__nota">Las cuatro métricas DORA, calculadas con lo que hagas en esta visita.</p>
       </div>
     </section>
 
