@@ -79,6 +79,12 @@
     if (reducir) h.classList.add('visible'); else revelar.observe(h);
   });
 
+  // Tarjetas que entran escalonadas (el retraso sale de --i en el HTML)
+  const aparecer = new IntersectionObserver((entradas) => {
+    for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); aparecer.unobserve(e.target); }
+  }, { threshold: 0.2 });
+  if (!reducir) $$('.js-aparece').forEach((el) => { el.classList.add('aparece'); aparecer.observe(el); });
+
   /* ---------- Manifiesto: las palabras se entintan con el scroll ---------- */
   const manifiesto = $('.manifiesto');
   const textoM = $('.js-palabras');
@@ -224,6 +230,22 @@
     }
   }
 
+  /* ---------- Experiencia: la vía del recorrido se llena con el scroll ---------- */
+  const riel = $('.js-trayecto');
+  const via = $('.trayecto__via', riel);
+  const hitos = $$('.hito', riel);
+  const rielHorizontal = matchMedia('(min-width: 1081px)');
+  function pintarTrayecto(vh) {
+    const r = riel.getBoundingClientRect();
+    if (r.top > vh || r.bottom < 0) return;
+    const h = rielHorizontal.matches;
+    // En horizontal la vía mide poco alto: se llena durante media pantalla de scroll
+    const t = reducir ? 1 : h ? clamp((vh * 0.85 - r.top) / (vh * 0.5)) : clamp((vh * 0.6 - r.top) / r.height);
+    riel.style.setProperty('--t', t.toFixed(4));
+    const largoVia = h ? via.offsetWidth : via.offsetHeight;
+    hitos.forEach((hito) => hito.classList.toggle('on', (h ? hito.offsetLeft : hito.offsetTop) <= t * largoVia + 1));
+  }
+
   /* ---------- Navegación ---------- */
   const nav = $('.nav');
   const secciones = $$('[data-tono]').filter((s) => s !== nav);
@@ -246,6 +268,7 @@
     nav.classList.toggle('nav--solida', scrollY > 20);
     const idActivo = bajo && bajo.id ? `#${bajo.id}` : '';
     enlaces.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === idActivo)));
+    pintarTrayecto(vh);
 
     if (reducir) return;
 
@@ -472,6 +495,44 @@
       if (e.isIntersecting) { paso(); timer = setInterval(paso, cada); }
     }, { threshold: 0.5 }).observe(pantalla);
   });
+
+  /* ---------- Experiencia: cifras que cuentan, cintas infinitas y malla que solo se mueve a la vista ---------- */
+  const contar = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      contar.unobserve(e.target);
+      const el = e.target;
+      const meta = +el.dataset.meta;
+      const t0 = performance.now();
+      const paso = (t) => {
+        const k = clamp((t - t0) / 1600);
+        el.textContent = entero.format(Math.round(meta * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }
+  }, { threshold: 0.6 });
+  if (!reducir) {
+    $$('.js-contar').forEach((el) => {
+      // El HTML trae el valor final (sin JS o sin movimiento se lee tal cual)
+      el.dataset.meta = el.textContent.replace(/\D/g, '');
+      el.textContent = '0';
+      contar.observe(el);
+    });
+    $$('.cinta__pista').forEach((pista) => {
+      pista.append(...[...pista.children].map((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; }));
+    });
+  }
+  const exp = $('.exp');
+  new IntersectionObserver(([e]) => exp.classList.toggle('en-vista', e.isIntersecting)).observe(exp);
+
+  if (conPuntero && !reducir) {
+    $$('.js-foco').forEach((el) => el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
+      el.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
+    }));
+  }
 
   /* ---------- El hero refleja lo que pase en el simulador ---------- */
   document.addEventListener('tienda:version', (e) => {
