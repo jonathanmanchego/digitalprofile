@@ -15,6 +15,7 @@
   --azul-vivo: #1652C4;
   --azul-claro: #4D7FE0;
   --azul-cielo: #8FB0F0;
+  --ambar: #FFB23F;
   --tinta: #121520;
   --gris: #484D5A;
   --gris-claro: #9298A6;
@@ -124,8 +125,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav[data-tono="oscuro"].nav--solida { background: rgba(18, 21, 32, .84); box-shadow: 0 1px 0 rgba(255, 255, 255, .06); }
 
 .nav__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav__logo svg { width: 40px; height: 42px; fill: var(--blanco); transition: fill .45s; }
-.nav[data-tono="claro"] .nav__logo svg { fill: var(--azul); }
+.nav__logo svg { width: 28px; height: 44px; color: var(--blanco); transition: color .45s; }
+.nav[data-tono="claro"] .nav__logo svg { color: var(--azul); }
 .nav__logo span { font: 800 1.08rem/.88 var(--f-titulo); text-transform: uppercase; letter-spacing: .01em; }
 
 .nav__enlaces { display: flex; gap: 28px; margin-left: auto; }
@@ -198,10 +199,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--azul); color: var(--blanco);
   --hero-p: 0;
 }
+/* La sombra del Guardián (su primer nivel) asoma grande desde la esquina */
 .hero__eco {
-  position: absolute; width: 115vmax; height: auto; left: -52vmax; bottom: -78vmax;
+  position: absolute; width: 64vmax; height: auto; left: -18vmax; bottom: -62vmax;
   fill: rgba(255, 255, 255, .055); pointer-events: none;
-  transform: rotate(calc(var(--hero-p) * -28deg)) scale(calc(1 + var(--hero-p) * .12));
+  transform: translateY(calc(var(--hero-p) * -8vmax)) scale(calc(1 + var(--hero-p) * .08));
 }
 .hero__interior {
   position: relative; width: 100%; max-width: 1360px; margin-inline: auto;
@@ -231,11 +233,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__acciones { transition-delay: 1.3s; }
 
 .hero__buho { display: flex; justify-content: center; transform: translateY(calc(var(--hero-p) * 90px)) scale(calc(1 - var(--hero-p) * .08)); }
-.buho-animado { width: min(100%, 560px); height: auto; overflow: visible; }
-.buho-animado__trazo { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.6, 0, .3, 1) .1s; }
+/* Entrada como en el video de marca: se dibuja el contorno y el búho toma color. El contorno queda
+   como borde blanco, porque el cuerpo azul se perdería sobre el azul del fondo. */
+.buho-animado { width: auto; height: min(62svh, 540px); max-width: 100%; overflow: visible; }
+.buho-animado__trazo { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s cubic-bezier(.6, 0, .3, 1) .1s; }
 .listo .buho-animado__trazo { stroke-dashoffset: 0; }
-.buho-animado__cuerpo { transform: translateY(200px); transition: transform 1.1s var(--rebote) 1.05s; }
-.listo .buho-animado__cuerpo { transform: none; }
+.buho-animado__cuerpo { opacity: 0; transform: translateY(24px); transition: opacity .8s ease 1.15s, transform 1.1s var(--rebote) 1.15s; }
+.listo .buho-animado__cuerpo { opacity: 1; transform: none; }
 
 .ojo { transform-box: fill-box; transform-origin: center; transition: transform .09s ease-in; }
 .parpadea .ojo { transform: scaleY(.08); }
@@ -912,7 +916,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--tinta); color: var(--texto-osc);
 }
 .fundador__foto { width: min(100%, 260px); height: auto; overflow: visible; }
-.fundador__anillo { fill: var(--azul-claro); transform-origin: 173.6px 180px; transition: transform 1.2s var(--curva); }
+.fundador__anillo { transform-origin: 173.6px 180px; transition: transform 1.2s var(--curva); }
+.fundador__aro { fill: none; stroke: var(--azul-claro); stroke-width: 9; }
+.fundador__nodo { fill: var(--ambar); }
+.fundador__punto { fill: var(--azul); }
 .bloque--fundador:hover .fundador__anillo { transform: rotate(-28deg) scale(1.03); }
 .fundador__nombre { margin-top: 22px; font: 800 clamp(1.7rem, 2.4vw, 2rem)/1 var(--f-titulo); text-transform: uppercase; color: var(--blanco); }
 .fundador__cargo { margin-top: 8px; font: 500 .8rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--azul-cielo); }
@@ -946,14 +953,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: clamp(180px, 30vw, 400px); height: auto;
   transform: translateY(var(--asoma, 100%)); transition: transform .8s var(--rebote);
 }
-.contacto.en-vista .contacto__buho { --asoma: 34%; }
-.contacto.en-vista.asomado .contacto__buho { --asoma: 6%; }
+.contacto.en-vista .contacto__buho { --asoma: 24%; }
+.contacto.en-vista.asomado .contacto__buho { --asoma: 4%; }
 
 /* ---------- Pie ---------- */
 .pie { background: var(--tinta); color: var(--gris-claro); padding-block: 40px; font-size: .92rem; }
 .pie__interior { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .pie__logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--blanco); }
-.pie__logo svg { width: 36px; height: 38px; fill: var(--blanco); }
+.pie__logo svg { width: 26px; height: 40px; color: var(--blanco); }
 .pie__logo span { font: 800 1.2rem var(--f-titulo); text-transform: uppercase; }
 .pie__lema { font: 400 .82rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--azul-cielo); }
 
@@ -983,7 +990,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
   .hero__interior { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav-alto) + 8px); padding-bottom: 88px; gap: 8px; }
   .hero__buho { order: -1; }
-  .buho-animado { width: min(62vw, 300px); }
+  .buho-animado { height: min(40svh, 300px); }
   .hero__titulo { font-size: clamp(3.4rem, 17vw, 6.5rem); }
 
   .cabecera { grid-template-columns: minmax(0, 1fr); }
