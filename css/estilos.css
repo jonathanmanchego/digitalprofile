@@ -875,7 +875,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hito.on { opacity: 1; }
 .hito.on::before { background: var(--azul-vivo); border-color: var(--blanco); box-shadow: 0 0 0 6px rgba(77, 127, 224, .22); }
 .hito--futuro::before { border-style: dashed; }
-.hito__anio { font: 500 .88rem var(--f-mono); color: var(--azul-cielo); }
 .hito h4 { margin: 6px 0 10px; font: 800 1.55rem/1 var(--f-titulo); text-transform: uppercase; color: var(--blanco); }
 .hito p { font-size: .98rem; color: #B7BDCB; }
 
