@@ -935,6 +935,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .valor h4 { margin-bottom: 10px; font: 800 1.6rem/1 var(--f-titulo); text-transform: uppercase; }
 .valor p { color: var(--gris-texto); }
 
+/* ---------- Sistemas en línea (reusa las tarjetas de .valores) ---------- */
+.en-linea { background: var(--blanco); color: var(--tinta); padding-block: clamp(96px, 12vw, 160px); }
+.en-linea .valor { display: flex; flex-direction: column; background: var(--niebla); }
+.en-linea .valor h3 { margin-bottom: 10px; font: 800 1.6rem/1 var(--f-titulo); text-transform: uppercase; }
+.en-linea .valor p { flex: 1; }
+.en-linea__enlace { margin-top: 20px; padding-block: 10px; color: var(--azul); font-weight: 600; overflow-wrap: anywhere; text-underline-offset: 4px; }
+
 /* ---------- Contacto ---------- */
 .contacto {
   position: relative; overflow: hidden;

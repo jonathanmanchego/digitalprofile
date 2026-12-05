@@ -4,7 +4,7 @@ const path = require('path');
 
 const RAIZ = __dirname;
 // Solo se publican estas rutas: nunca .git, index.js ni package.json.
-const ARCHIVOS = { '/': 'index.html', '/index.html': 'index.html', '/favicon.ico': 'favicon.ico' };
+const ARCHIVOS = { '/': 'index.html', '/index.html': 'index.html', '/favicon.ico': 'favicon.ico', '/robots.txt': 'robots.txt', '/sitemap.xml': 'sitemap.xml' };
 const CARPETAS = ['css', 'js', 'assets'].map((c) => path.join(RAIZ, c) + path.sep);
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
@@ -16,6 +16,7 @@ const TIPOS = {
   '.ico': 'image/x-icon',
   '.ttf': 'font/ttf',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 function resolver(url) {

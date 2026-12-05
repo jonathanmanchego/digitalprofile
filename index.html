@@ -3,16 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Manchas | Software a medida, tiendas online y apps</title>
-  <meta name="description" content="Team Manchas es un estudio de software peruano. Hacemos software a medida, tiendas online y apps, y publicamos cada cambio con pruebas automáticas.">
+  <title>Team Manchas | Software a medida, apps y sistemas en Moquegua, Perú</title>
+  <meta name="description" content="Team Manchas es un estudio de software de Moquegua, Perú: software a medida, apps y sistemas en la nube. En línea: Moquegua en Ruta, Moquegua Limpia, Huarcaya Habs (alquileres) y Opina.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Team Manchas">
   <meta name="theme-color" content="#0741AD">
-  <link rel="canonical" href="https://teammanchas.com.pe/">
+  <!-- shortcut: el :443 del dominio lo atiende el proxy del proveedor y da 404, así que las URL llevan :10063; con Cloudflare delante, pasarlas a https://teammanchas.com.pe/ (también en robots.txt y sitemap.xml) -->
+  <link rel="canonical" href="https://teammanchas.com.pe:10063/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://teammanchas.com.pe/">
+  <meta property="og:url" content="https://teammanchas.com.pe:10063/">
   <meta property="og:site_name" content="Team Manchas">
-  <meta property="og:title" content="Team Manchas | Software a medida, tiendas online y apps">
-  <meta property="og:description" content="Estudio de software peruano. Hacemos software a medida, tiendas online y apps, y publicamos cada cambio con pruebas automáticas.">
+  <meta property="og:title" content="Team Manchas | Software a medida, apps y sistemas">
+  <meta property="og:description" content="Estudio de software de Moquegua, Perú. En línea: Moquegua en Ruta, Moquegua Limpia, Huarcaya Habs (alquileres) y Opina. Suéñalo y lo lograremos.">
   <meta property="og:locale" content="es_PE">
+  <meta property="og:image" content="https://teammanchas.com.pe:10063/assets/compartir.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Team Manchas: software a medida, apps y sistemas, con el búho Guardián sobre fondo azul">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Team Manchas | Software a medida, apps y sistemas">
+  <meta name="twitter:description" content="Estudio de software de Moquegua, Perú. En línea: Moquegua en Ruta, Moquegua Limpia, Huarcaya Habs (alquileres) y Opina.">
+  <meta name="twitter:image" content="https://teammanchas.com.pe:10063/assets/compartir.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://teammanchas.com.pe:10063/#organizacion",
+        "name": "Team Manchas",
+        "alternateName": ["TeamManchas", "Team Manchas Perú"],
+        "url": "https://teammanchas.com.pe:10063/",
+        "logo": "https://teammanchas.com.pe:10063/assets/apple-touch-icon-180.png",
+        "image": "https://teammanchas.com.pe:10063/assets/compartir.jpg",
+        "slogan": "Suéñalo y lo lograremos.",
+        "description": "Estudio de software de Moquegua, Perú: software a medida, apps y sistemas en la nube para negocios e instituciones.",
+        "founder": { "@type": "Person", "name": "Jonathan Manchego Sosa" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Moquegua", "addressRegion": "Moquegua", "addressCountry": "PE" },
+        "areaServed": { "@type": "Country", "name": "Perú" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://teammanchas.com.pe:10063/#sitio",
+        "url": "https://teammanchas.com.pe:10063/",
+        "name": "Team Manchas",
+        "alternateName": "TeamManchas",
+        "inLanguage": "es-PE",
+        "publisher": { "@id": "https://teammanchas.com.pe:10063/#organizacion" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Sistemas de Team Manchas en línea",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Moquegua en Ruta", "description": "Transporte público con GPS: cuándo llega el carro a su paradero.", "url": "https://ruta.teammanchas.com.pe:10063/" },
+          { "@type": "ListItem", "position": 2, "name": "Moquegua Limpia", "description": "Recojo de basura con GPS, sensores y aviso al vecino.", "url": "https://limpia.teammanchas.com.pe:10063/" },
+          { "@type": "ListItem", "position": 3, "name": "Huarcaya Habs · Alquileres", "description": "Sistema de gestión de alquileres de habitaciones.", "url": "https://alquileres.teammanchas.com.pe:10063/" },
+          { "@type": "ListItem", "position": 4, "name": "Opina", "description": "Votación y opinión de los vecinos sobre los proyectos.", "url": "https://opina.teammanchas.com.pe:10063/" }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
@@ -393,6 +445,42 @@
           </article>
         </div>
         <div class="proyectos__avance" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- SISTEMAS EN LÍNEA: también listados en el JSON-LD del <head> -->
+    <section class="en-linea" id="en-linea" data-tono="claro">
+      <div class="contenedor">
+        <header class="cabecera">
+          <h2 class="titulo-seccion js-revela">En línea</h2>
+          <p class="cabecera__bajada">Sistemas de Team Manchas que ya funcionan. Entra y pruébalos.</p>
+        </header>
+        <ul class="valores">
+          <li class="valor js-foco js-aparece" style="--i:0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 16.5c4-5 4-1 8-8.5"/></svg>
+            <h3>Moquegua en Ruta</h3>
+            <p>Transporte público con GPS: el vecino ve cuánto falta para que el carro llegue a su paradero.</p>
+            <a class="en-linea__enlace" href="https://ruta.teammanchas.com.pe:10063/">ruta.teammanchas.com.pe</a>
+          </li>
+          <li class="valor js-foco js-aparece" style="--i:1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            <h3>Moquegua Limpia</h3>
+            <p>Recojo de basura con camiones con GPS, contenedores con sensores y aviso antes de que pase el camión.</p>
+            <a class="en-linea__enlace" href="https://limpia.teammanchas.com.pe:10063/">limpia.teammanchas.com.pe</a>
+          </li>
+          <li class="valor js-foco js-aparece" style="--i:2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v10H3z"/><path d="M10 21v-6h4v6"/></svg>
+            <h3>Alquileres</h3>
+            <p>Huarcaya Habs: pisos, habitaciones, inquilinos, contratos, pagos y recordatorios por WhatsApp.</p>
+            <a class="en-linea__enlace" href="https://alquileres.teammanchas.com.pe:10063/">alquileres.teammanchas.com.pe</a>
+          </li>
+          <li class="valor js-foco js-aparece" style="--i:3">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5l2 2 4-4"/></svg>
+            <h3>Opina</h3>
+            <p>Los vecinos votan y opinan sobre nuestros proyectos desde el QR de los trípticos.</p>
+            <a class="en-linea__enlace" href="https://opina.teammanchas.com.pe:10063/">opina.teammanchas.com.pe</a>
+          </li>
+        </ul>
       </div>
     </section>
 
